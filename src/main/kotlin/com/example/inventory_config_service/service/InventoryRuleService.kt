@@ -63,7 +63,11 @@ class InventoryRuleService(
     }
 
     private fun extractUserId(): String {
-        val authentication = SecurityContextHolder.getContext().authentication
+        val context = SecurityContextHolder.getContext()
+        val authentication = context.authentication
+        if (authentication == null) {
+            throw UnauthorizedActionException("No authentication found")
+        }
         val jwt = authentication.principal as? Jwt
             ?: throw UnauthorizedActionException("No valid JWT token found")
         
