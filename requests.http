@@ -1,0 +1,59 @@
+### Inventory Config Service - HTTP Requests
+
+## =============================================
+## ENDPOINT PUBLICO (sin token)
+## =============================================
+
+### Health Check - No requiere autenticación
+GET http://localhost:8080/public/health
+Content-Type: application/json
+
+## =============================================
+## ENDPOINTS AUTENTICADOS (cualquier usuario con token válido)
+## =============================================
+
+### Obtener todas las reglas - Requiere token válido
+GET http://localhost:8080/api/rules
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Obtener una regla por ID - Requiere token válido
+GET http://localhost:8080/api/rules/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+## =============================================
+## ENDPOINTS ADMIN (solo usuarios con rol ADMIN)
+## =============================================
+
+### Crear nueva regla - Requiere rol ADMIN
+POST http://localhost:8080/api/rules
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Max Stock Limit",
+  "description": "Maximum stock limit for warehouse",
+  "isActive": true
+}
+
+### Actualizar regla - Requiere rol ADMIN
+PUT http://localhost:8080/api/rules/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Max Stock Limit Updated",
+  "description": "Updated description",
+  "isActive": true
+}
+
+### Toggle activar/desactivar regla - Requiere rol ADMIN
+PATCH http://localhost:8080/api/rules/1/toggle
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+### Eliminar regla - Requiere rol ADMIN
+DELETE http://localhost:8080/api/rules/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
